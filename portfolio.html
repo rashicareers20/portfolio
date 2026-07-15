@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rashi Agrawal — Software Developer & Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1420;
+    --surface: #161D2E;
+    --surface-2: #1D2740;
+    --line: #2A3552;
+    --text: #E8EAF0;
+    --text-dim: #8B93A7;
+    --teal: #5EEAD4;
+    --amber: #F2B84B;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{ font-family:'Space Grotesk', sans-serif; }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background:var(--teal); color:#0F1420; }
+
+  /* ---------- Pipeline signature bar ---------- */
+  .pipeline-nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(15,20,32,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .pipeline-inner{
+    max-width:1100px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .pipeline-logo{ font-size:1.05rem; font-weight:700; letter-spacing:0.02em; }
+  .pipeline-logo span{ color:var(--teal); }
+  .pipeline-stages{ display:flex; gap:0; align-items:center; }
+  .stage{
+    position:relative;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    padding:6px 18px;
+    cursor:pointer;
+    transition:color 0.3s ease;
+    border-bottom:2px solid transparent;
+  }
+  .stage.active{ color:var(--teal); border-bottom-color:var(--teal); }
+  .stage:hover{ color:var(--text); }
+  .stage:not(:last-child)::after{
+    content:"→";
+    position:absolute; right:-2px; top:6px;
+    color:var(--line);
+    font-size:0.7rem;
+  }
+  @media (max-width:720px){
+    .pipeline-stages{ display:none; }
+  }
+
+  section{ padding:70px 24px 50px; max-width:1100px; margin:0 auto; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:78vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:100px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.8rem;
+    color:var(--amber);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:20px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:28px; height:1px; background:var(--amber);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5rem);
+    font-weight:700;
+    line-height:1.02;
+    letter-spacing:-0.02em;
+    max-width:900px;
+  }
+  .hero h1 .accent{ color:var(--teal); }
+  .hero-sub{
+    margin-top:28px;
+    font-size:1.15rem;
+    color:var(--text-dim);
+    max-width:620px;
+  }
+  .hero-tags{
+    margin-top:36px;
+    display:flex; gap:12px; flex-wrap:wrap;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.75rem;
+    padding:7px 14px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    color:var(--text-dim);
+  }
+  .hero-cta{
+    margin-top:44px;
+    display:flex; gap:16px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Inter', sans-serif;
+    font-weight:600;
+    font-size:0.92rem;
+    padding:13px 26px;
+    border-radius:8px;
+    transition:all 0.25s ease;
+  }
+  .btn-primary{
+    background:var(--teal);
+    color:#0F1420;
+  }
+  .btn-primary:hover{ background:#8ff2e2; transform:translateY(-2px); }
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--text);
+  }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  /* ---------- Section headers ---------- */
+  .sec-head{ margin-bottom:36px; }
+  .sec-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--text-dim);
+    margin-bottom:10px;
+  }
+  .sec-title{
+    font-size:clamp(1.8rem, 4vw, 2.6rem);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .sec-title .accent{ color:var(--amber); }
+
+  /* ---------- About ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:60px;
+  }
+  .about-text p{ color:var(--text-dim); font-size:1.02rem; margin-bottom:18px; }
+  .about-text strong{ color:var(--text); font-weight:600; }
+  .about-stats{ display:flex; flex-direction:column; gap:24px; }
+  .stat-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px 24px;
+  }
+  .stat-num{ font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:700; color:var(--teal); }
+  .stat-label{ font-size:0.85rem; color:var(--text-dim); margin-top:4px; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Experience timeline ---------- */
+  .timeline{ position:relative; padding-left:32px; }
+  .timeline::before{
+    content:""; position:absolute; left:0; top:6px; bottom:6px; width:1px;
+    background:var(--line);
+  }
+  .tl-item{ position:relative; padding-bottom:52px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-37px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--teal);
+  }
+  .tl-date{ font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:var(--amber); }
+  .tl-role{ font-size:1.25rem; font-weight:600; margin-top:6px; }
+  .tl-org{ color:var(--text-dim); font-size:0.95rem; margin-top:2px; }
+  .tl-list{ margin-top:14px; padding-left:20px; color:var(--text-dim); font-size:0.95rem; }
+  .tl-list li{ margin-bottom:8px; }
+  .tl-list li::marker{ color:var(--teal); }
+
+  /* ---------- Projects ---------- */
+  .track-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--text-dim);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin:32px 0 18px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .track-label:first-child{ margin-top:0; }
+  .track-label::after{ content:""; flex:1; height:1px; background:var(--line); }
+  .track-label.build{ color:var(--teal); }
+  .track-label.analyze{ color:var(--amber); }
+
+  .proj-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  @media (max-width:800px){ .proj-grid{ grid-template-columns:1fr; } }
+
+  .proj-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:26px;
+    transition:transform 0.25s ease, border-color 0.25s ease;
+  }
+  .proj-card:hover{ transform:translateY(-4px); border-color:var(--teal); }
+  .proj-card.analytic:hover{ border-color:var(--amber); }
+  .proj-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .proj-title{ font-size:1.15rem; font-weight:600; }
+  .proj-demo{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+    white-space:nowrap;
+    color:var(--teal);
+    border:1px solid var(--line);
+    border-radius:100px;
+    padding:5px 12px;
+    transition:border-color 0.2s ease, color 0.2s ease;
+  }
+  .proj-demo:hover{ border-color:var(--teal); }
+  .analytic .proj-demo{ color:var(--amber); }
+  .analytic .proj-demo:hover{ border-color:var(--amber); }
+  .proj-stack{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    color:var(--teal);
+    margin-top:6px;
+  }
+  .analytic .proj-stack{ color:var(--amber); }
+  .proj-desc{ margin-top:14px; color:var(--text-dim); font-size:0.92rem; padding-left:18px; }
+  .proj-desc li{ margin-bottom:6px; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:28px; }
+  .skill-group h3{
+    font-size:0.85rem;
+    font-family:'JetBrains Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--text-dim);
+    margin-bottom:14px;
+    font-weight:400;
+  }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:0.85rem;
+    padding:6px 12px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--text);
+  }
+
+  /* ---------- Education & Contact ---------- */
+  .edu-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:32px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:16px;
+  }
+  .edu-degree{ font-size:1.15rem; font-weight:600; }
+  .edu-school{ color:var(--text-dim); margin-top:4px; }
+  .edu-year{ font-family:'JetBrains Mono', monospace; color:var(--amber); font-size:0.9rem; }
+
+  .contact-section{ text-align:center; padding-bottom:140px; }
+  .contact-section .sec-title{ margin:0 auto 20px; }
+  .contact-sub{ color:var(--text-dim); max-width:480px; margin:0 auto 40px; }
+  .contact-links{ display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 24px;
+    text-align:center;
+    color:var(--text-dim);
+    font-size:0.85rem;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="pipeline-nav">
+  <div class="pipeline-inner">
+    <div class="pipeline-logo">rashi<span>.dev</span></div>
+    <div class="pipeline-stages">
+      <a class="stage" data-target="about" href="#about">Build</a>
+      <a class="stage" data-target="experience" href="#experience">Test</a>
+      <a class="stage" data-target="projects" href="#projects">Analyze</a>
+      <a class="stage" data-target="contact" href="#contact">Connect</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="eyebrow">Bangalore, India</div>
+  <h1>I build the app, <span class="accent">break</span> it on purpose,<br>then explain what the data says.</h1>
+  <p class="hero-sub">Rashi Agrawal — Software Developer & QA Automation Engineer with a growing edge in Data Analytics & BI. I ship Flutter apps, automate the tests that catch what I missed, and turn the resulting data into dashboards people actually use.</p>
+  <div class="hero-tags">
+    <span class="tag">Flutter</span>
+    <span class="tag">Java · Selenium · Appium</span>
+    <span class="tag">Firebase · REST APIs</span>
+    <span class="tag">Power BI · Tableau · SQL</span>
+  </div>
+  <div class="hero-cta">
+    <a href="mailto:rashicareers20@gmail.com" class="btn btn-primary">Get in touch</a>
+    <a href="https://drive.google.com/drive/folders/1FF3dQ7urGGLBDXp9ZrAO5yLNTlknCwXC?usp=sharing" class="btn btn-ghost">See the work</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-head">
+    <div class="sec-num">01 / Build</div>
+    <h2 class="sec-title">What I actually <span class="accent">do</span></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I started as a <strong>Flutter developer</strong>, shipping product features and reusable UI components for real users. Along the way I picked up <strong>test automation</strong> — Selenium and Appium — because shipping fast only matters if it holds up. More recently I've been building <strong>BI dashboards</strong> in Power BI and Tableau, since the same instinct that makes me want to test an app also makes me want to understand the numbers behind it.</p>
+      <p>That's the throughline: <strong>build something, verify it works, then read what it's telling you.</strong> I'm comfortable moving between mobile app code, automation frameworks, and analytics tooling — and I like it that way.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Bugs & enhancements resolved across 2 production Flutter apps</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">REST APIs integrated with structured error handling</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">BI dashboards built across Power BI, Tableau & Excel</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="sec-head">
+    <div class="sec-num">02 / Test</div>
+    <h2 class="sec-title">Where I've <span class="accent">worked</span></h2>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-date">DEC 2025 — MAY 2026</div>
+      <div class="tl-role">Software Developer</div>
+      <div class="tl-org">Logische Innovative Pvt. Ltd. · Remote</div>
+      <ul class="tl-list">
+        <li>Contributed to 2 product-based Flutter apps (User App and Healthcare App), shipping features and resolving 50+ bugs and enhancement requests.</li>
+        <li>Integrated 15+ REST APIs using Dio with structured error handling and state management.</li>
+        <li>Built 20+ reusable UI components following Clean Architecture practices.</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">AUG 2025 — OCT 2025</div>
+      <div class="tl-role">Software Development Intern</div>
+      <div class="tl-org">Bharat TeleClinic · Mumbai</div>
+      <ul class="tl-list">
+        <li>Implemented Android Device Owner (Kiosk Mode) functionality for healthcare devices.</li>
+        <li>Converted Figma designs into reusable Flutter widgets.</li>
+        <li>Integrated APIs and Firebase services for healthcare workflows.</li>
+      </ul>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">MAY 2025 — JUL 2025</div>
+      <div class="tl-role">Flutter Developer Intern</div>
+      <div class="tl-org">EASTRI · Remote</div>
+      <ul class="tl-list">
+        <li>Built 15+ responsive Flutter screens and reusable widgets, improving UI consistency.</li>
+        <li>Integrated REST APIs and optimized async operations, cutting data loading time by 25%.</li>
+        <li>Found and fixed issues during testing, improving app stability by 20%.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head">
+    <div class="sec-num">03 / Analyze</div>
+    <h2 class="sec-title">Selected <span class="accent">projects</span></h2>
+  </div>
+
+  <div class="track-label build">Build & automate</div>
+  <div class="proj-grid">
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-title">FitFlow — Fitness & Wellness Platform</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_most-fitness-apps-track-workouts-but-the-activity-7437280140486725632-5s-n?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-fitflow" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Flutter · Firebase · Riverpod</div>
+      <ul class="proj-desc">
+        <li>Workout tracking, calorie monitoring, hydration tracking, and task management in one app.</li>
+        <li>Firebase Authentication, Realtime Database, and Cloud Messaging.</li>
+        <li>Riverpod state management with offline persistence via SharedPreferences.</li>
+      </ul>
+    </div>
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-title">AppiumTest — Calculator Automation</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_appium-automationtesting-java-activity-7482704228671451136-cZ_Q?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-appiumtest" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Java · Appium · Selenium · TestNG</div>
+      <ul class="proj-desc">
+        <li>Mobile automation suite for the Android Calculator app.</li>
+        <li>Automated arithmetic operations using element locators and explicit waits.</li>
+        <li>Configured Appium on a real Android device, executed via TestNG.</li>
+      </ul>
+    </div>
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-title">CalleyAutomation</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_softwaretesting-automationtesting-selenium-activity-7478397374231674881-kqmS?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-calley" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Java · Selenium · TestNG · Maven</div>
+      <ul class="proj-desc">
+        <li>Selenium framework testing the Calley web application end-to-end.</li>
+        <li>Automated registration, login, and setup workflows.</li>
+        <li>Page Object Model with explicit waits for reliable, maintainable runs.</li>
+      </ul>
+    </div>
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-title">Sprout Kids — AI-Powered Learning App</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_flutter-python-fastapi-activity-7471511433327976448-hXYW?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-sproutkids" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Flutter · FastAPI · Groq · Render</div>
+      <ul class="proj-desc">
+        <li>AI-powered learning app for kids built with a Flutter frontend and FastAPI backend.</li>
+        <li>Used Groq for fast LLM inference, deployed on Render.</li>
+      </ul>
+    </div>
+    <div class="proj-card">
+      <div class="proj-head">
+        <div class="proj-title">Text Resume Generator — iOS App</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_flutter-iosapp-mobiledev-activity-7359026655463424000-_UHu?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-resumegen" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Flutter · iOS</div>
+      <ul class="proj-desc">
+        <li>iOS app that generates plain-text resumes, built with Flutter.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="track-label analyze">Analyze & visualize</div>
+  <div class="proj-grid">
+    <div class="proj-card analytic">
+      <div class="proj-head">
+        <div class="proj-title">HR Analytics Dashboard</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_tableau-hranalytics-dataanalytics-activity-7442906087327997953-g3rK?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-hr" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Tableau</div>
+      <ul class="proj-desc">
+        <li>Interactive dashboard for workforce analytics and employee insights.</li>
+        <li>Visualized attrition, demographics, and department-wise distribution.</li>
+      </ul>
+    </div>
+    <div class="proj-card analytic">
+      <div class="proj-head">
+        <div class="proj-title">E-Commerce Sales Analysis</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_powerbi-dataanalytics-datavisualization-activity-7436885416756224000-NY-Q?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-ecommerce" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Power BI</div>
+      <ul class="proj-desc">
+        <li>Sales performance and revenue trend analysis with KPI cards and slicers.</li>
+        <li>Surfaced top-performing products and business opportunities.</li>
+      </ul>
+    </div>
+    <div class="proj-card analytic">
+      <div class="proj-head">
+        <div class="proj-title">Financial Orders Dashboard</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_powerbi-dataanalytics-dashboarddesign-activity-7439399515905904641-4z7_?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-financial" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Power BI</div>
+      <ul class="proj-desc">
+        <li>Financial and order performance monitoring with Year/Quarter/Month views.</li>
+        <li>KPI-focused reports with interactive navigation.</li>
+      </ul>
+    </div>
+    <div class="proj-card analytic">
+      <div class="proj-head">
+        <div class="proj-title">Vrinda Store Sales Analysis</div>
+        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_dataanalytics-excel-exceldashboard-activity-7440155847873380352-KIj8?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-vrinda" target="_blank" rel="noopener">Demo ↗</a>
+      </div>
+      <div class="proj-stack">Excel</div>
+      <ul class="proj-desc">
+        <li>Retail sales analysis using Pivot Tables, Charts, and Slicers.</li>
+        <li>Identified customer segments, top states, and sales channels.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head">
+    <div class="sec-num">04 / Stack</div>
+    <h2 class="sec-title">Tools & <span class="accent">technologies</span></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="chip-row">
+        <span class="chip">Java</span><span class="chip">Dart</span><span class="chip">SQL</span><span class="chip">Kotlin</span><span class="chip">Python</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Mobile & Frameworks</h3>
+      <div class="chip-row">
+        <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Android SDK</span><span class="chip">Bloc</span><span class="chip">Riverpod</span><span class="chip">Provider</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Automation Testing</h3>
+      <div class="chip-row">
+        <span class="chip">Selenium WebDriver</span><span class="chip">Appium</span><span class="chip">TestNG</span><span class="chip">Maven</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Data & Analytics</h3>
+      <div class="chip-row">
+        <span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Excel</span><span class="chip">Data Cleaning</span><span class="chip">KPI Reporting</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Backend & Data</h3>
+      <div class="chip-row">
+        <span class="chip">REST APIs</span><span class="chip">Dio</span><span class="chip">JSON</span><span class="chip">MySQL</span><span class="chip">Firebase Realtime DB</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Tools & Practices</h3>
+      <div class="chip-row">
+        <span class="chip">Git & GitHub</span><span class="chip">Postman</span><span class="chip">Figma</span><span class="chip">OOP</span><span class="chip">SDLC / STLC</span><span class="chip">Clean Architecture</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-head">
+    <div class="sec-num">05 / Foundation</div>
+    <h2 class="sec-title">Education</h2>
+  </div>
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">Bachelor of Technology, Information Technology</div>
+      <div class="edu-school">Manipal University Jaipur</div>
+    </div>
+    <div class="edu-year">2021 — 2025</div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="sec-num" style="justify-content:center; display:flex;">06 / Connect</div>
+  <h2 class="sec-title">Let's <span class="accent">talk</span></h2>
+  <p class="contact-sub">Open to Software Development, QA Automation, and Data Analyst roles. Reach out — I reply quickly.</p>
+  <div class="contact-links">
+    <a href="mailto:rashicareers20@gmail.com" class="btn btn-primary">rashicareers20@gmail.com</a>
+    <a href="tel:+919452935405" class="btn btn-ghost">+91 9452935405</a>
+    <a href="https://www.linkedin.com/in/rashi-agrawal-a0a340236/" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/rashiagr2003" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.youtube.com/@Amazingtechfact-e5q" class="btn btn-ghost" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</section>
+
+<footer>
+  Built by Rashi Agrawal · Bangalore, India
+</footer>
+
+<script>
+  // Active pipeline stage on scroll
+  const stages = document.querySelectorAll('.stage');
+  const targets = ['about','experience','projects','contact'].map(id => document.getElementById(id));
+
+  function setActive(){
+    let current = targets[0];
+    const scrollPos = window.scrollY + window.innerHeight/3;
+    targets.forEach(t => { if(t && t.offsetTop <= scrollPos) current = t; });
+    stages.forEach(s => s.classList.toggle('active', s.dataset.target === current.id));
+  }
+  window.addEventListener('scroll', setActive);
+  setActive();
+</script>
+
+</body>
+</html>
