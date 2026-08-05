@@ -1,1133 +1,1546 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rashi Agrawal — Software Developer & Data Analyst</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #030712;
-    --surface-glass: rgba(15, 23, 42, 0.45);
-    --surface-border: rgba(255, 255, 255, 0.08);
-    --surface-hover: rgba(30, 41, 59, 0.6);
-    --text: #f3f4f6;
-    --text-muted: #9ca3af;
-    --primary: #10b981; /* Emerald/Teal - BUILD & DEV */
-    --primary-glow: rgba(16, 185, 129, 0.15);
-    --accent-blue: #3b82f6; /* Blue - TEST & QA */
-    --accent-blue-glow: rgba(59, 130, 246, 0.15);
-    --secondary: #f59e0b; /* Amber - ANALYZE & DATA */
-    --secondary-glow: rgba(245, 158, 11, 0.15);
-    
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    
-    --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    --transition-fast: all 0.2s ease;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rashi Agrawal — Software Developer & Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #030712;
+      --surface-glass: rgba(15, 23, 42, 0.45);
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --surface-hover: rgba(30, 41, 59, 0.6);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #10b981;
+      /* Emerald/Teal - BUILD & DEV */
+      --primary-glow: rgba(16, 185, 129, 0.15);
+      --accent-blue: #3b82f6;
+      /* Blue - TEST & QA */
+      --accent-blue-glow: rgba(59, 130, 246, 0.15);
+      --secondary: #f59e0b;
+      /* Amber - ANALYZE & DATA */
+      --secondary-glow: rgba(245, 158, 11, 0.15);
 
-  * { margin:0; padding:0; box-sizing:border-box; }
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
 
-  html { scroll-behavior:smooth; }
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: all 0.2s ease;
+    }
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans);
-    line-height: 1.6;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  h1, h2, h3, .display { font-family: var(--font-display); }
-  .mono { font-family: var(--font-mono); }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  a { color:inherit; text-decoration:none; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  ::selection { background: var(--primary); color: #030712; }
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: var(--font-display);
+    }
 
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 8px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--bg);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--primary);
-  }
+    .mono {
+      font-family: var(--font-mono);
+    }
 
-  /* ---------- Background Glows ---------- */
-  .glow-container {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 100%;
-    pointer-events: none;
-    z-index: -1;
-    overflow: hidden;
-  }
-  .glow-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(140px);
-    opacity: 0.12;
-  }
-  .orb-1 { top: 5%; left: 10%; width: 450px; height: 450px; background: var(--primary); }
-  .orb-2 { top: 15%; right: 10%; width: 400px; height: 400px; background: var(--accent-blue); }
-  .orb-3 { top: 45%; left: 15%; width: 500px; height: 500px; background: var(--secondary); }
-  .orb-4 { top: 75%; right: 5%; width: 450px; height: 450px; background: var(--primary); }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-  /* ---------- Pipeline Navigation Header ---------- */
-  .pipeline-nav {
-    position: fixed;
-    top: 1.25rem;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90%;
-    max-width: 1100px;
-    z-index: 100;
-    background: rgba(8, 12, 20, 0.6);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--surface-border);
-    border-radius: 100px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    transition: var(--transition);
-  }
-  .pipeline-inner {
-    padding: 10px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .pipeline-logo {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-  }
-  .pipeline-logo span {
-    color: var(--primary);
-    text-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
-  }
-  .pipeline-stages {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-  .stage {
-    position: relative;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    padding: 8px 16px;
-    cursor: pointer;
-    transition: var(--transition-fast);
-    border-radius: 100px;
-    border: 1px solid transparent;
-  }
-  .stage.active {
-    color: #fff;
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.15));
-    border-color: rgba(16, 185, 129, 0.3);
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
-  }
-  .stage:hover:not(.active) {
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.05);
-  }
-  
-  @media (max-width: 720px) {
-    .pipeline-nav { top: 0; left: 0; transform: none; width: 100%; border-radius: 0; border-inline: none; border-top: none; }
-    .pipeline-inner { padding: 12px 20px; }
-  }
+    ::selection {
+      background: var(--primary);
+      color: #030712;
+    }
 
-  section {
-    padding: 100px 24px 80px;
-    max-width: 1100px;
-    margin: 0 auto;
-    position: relative;
-  }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    min-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: 140px;
-  }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--secondary);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 500;
-  }
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--primary);
-    border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-  }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
 
-  .hero h1 {
-    font-size: clamp(2.6rem, 7vw, 4.8rem);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    max-width: 950px;
-    margin-bottom: 24px;
-  }
-  .hero h1 .accent {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--accent-blue) 50%, var(--secondary) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .hero-sub {
-    font-size: 1.15rem;
-    color: var(--text-muted);
-    max-width: 720px;
-    line-height: 1.7;
-    margin-bottom: 36px;
-  }
-  .hero-tags {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 40px;
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 6px 14px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--surface-border);
-    border-radius: 100px;
-    color: var(--text-muted);
-    transition: var(--transition-fast);
-  }
-  .tag:hover {
-    color: var(--text);
-    border-color: rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.06);
-  }
-  .hero-cta {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  
-  /* Buttons */
-  .btn {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: 0.9rem;
-    padding: 14px 28px;
-    border-radius: 8px;
-    transition: var(--transition);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
-  .btn-primary {
-    background: var(--primary);
-    color: #030712;
-    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2);
-  }
-  .btn-primary:hover {
-    background: #34d399;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(16, 185, 129, 0.35);
-  }
-  .btn-ghost {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--surface-border);
-    color: var(--text);
-  }
-  .btn-ghost:hover {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: var(--text-muted);
-    transform: translateY(-2px);
-  }
-  .btn svg {
-    transition: transform 0.2s ease;
-  }
-  .btn-primary:hover svg {
-    transform: translateX(4px);
-  }
-  .btn-ghost:hover svg {
-    transform: translate(2px, -2px);
-  }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
 
-  /* ---------- Section Headers ---------- */
-  .sec-head {
-    margin-bottom: 48px;
-  }
-  .sec-num {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    margin-bottom: 12px;
-    letter-spacing: 0.05em;
-  }
-  .sec-title {
-    font-size: clamp(2rem, 5vw, 2.6rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .sec-title .accent {
-    color: var(--secondary);
-    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary);
+    }
 
-  /* ---------- About ---------- */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 60px;
-    align-items: center;
-  }
-  .about-text p {
-    color: var(--text-muted);
-    font-size: 1.05rem;
-    margin-bottom: 20px;
-    line-height: 1.7;
-  }
-  .about-text strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-  .about-stats {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .stat-card {
-    background: var(--surface-glass);
-    border: 1px solid var(--surface-border);
-    border-radius: 16px;
-    padding: 24px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    transition: var(--transition);
-  }
-  .stat-card:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.15);
-    background: var(--surface-hover);
-  }
-  .stat-card:nth-child(1) { border-top: 3px solid var(--primary); }
-  .stat-card:nth-child(2) { border-top: 3px solid var(--accent-blue); }
-  .stat-card:nth-child(3) { border-top: 3px solid var(--secondary); }
-  
-  .stat-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--surface-border);
-  }
-  .stat-card:nth-child(1) .stat-icon { color: var(--primary); }
-  .stat-card:nth-child(2) .stat-icon { color: var(--accent-blue); }
-  .stat-card:nth-child(3) .stat-icon { color: var(--secondary); }
+    /* ---------- Background Glows ---------- */
+    .glow-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
 
-  .stat-info { flex: 1; }
-  .stat-num {
-    font-family: var(--font-display);
-    font-size: 2.2rem;
-    font-weight: 700;
-    line-height: 1;
-  }
-  .stat-card:nth-child(1) .stat-num { color: var(--primary); }
-  .stat-card:nth-child(2) .stat-num { color: var(--accent-blue); }
-  .stat-card:nth-child(3) .stat-num { color: var(--secondary); }
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.12;
+    }
 
-  .stat-label { font-size: 0.88rem; color: var(--text-muted); margin-top: 6px; }
-  
-  @media (max-width: 860px) {
-    .about-grid { grid-template-columns: 1fr; gap: 40px; }
-  }
+    .orb-1 {
+      top: 5%;
+      left: 10%;
+      width: 450px;
+      height: 450px;
+      background: var(--primary);
+    }
 
-  /* ---------- Experience Timeline ---------- */
-  .timeline {
-    position: relative;
-    padding-left: 36px;
-  }
-  .timeline::before {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 8px;
-    bottom: 8px;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--primary) 0%, var(--accent-blue) 50%, var(--secondary) 100%);
-  }
-  .tl-item {
-    position: relative;
-    padding-bottom: 56px;
-  }
-  .tl-item:last-child { padding-bottom: 0; }
-  .tl-item::before {
-    content: "";
-    position: absolute;
-    left: -37px;
-    top: 6px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--bg);
-    border: 3px solid var(--accent-blue);
-    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
-    transition: var(--transition);
-  }
-  .tl-item:first-child::before { border-color: var(--primary); box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
-  .tl-item:last-child::before { border-color: var(--secondary); box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+    .orb-2 {
+      top: 15%;
+      right: 10%;
+      width: 400px;
+      height: 400px;
+      background: var(--accent-blue);
+    }
 
-  .tl-date {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--secondary);
-    font-weight: 500;
-  }
-  .tl-item:first-child .tl-date { color: var(--primary); }
-  .tl-item:nth-child(2) .tl-date { color: var(--accent-blue); }
+    .orb-3 {
+      top: 45%;
+      left: 15%;
+      width: 500px;
+      height: 500px;
+      background: var(--secondary);
+    }
 
-  .tl-role { font-size: 1.35rem; font-weight: 700; margin-top: 6px; }
-  .tl-org { color: var(--text); font-size: 0.95rem; font-weight: 500; margin-top: 2px; }
-  .tl-list { margin-top: 14px; padding-left: 0; color: var(--text-muted); font-size: 0.96rem; list-style-type: none; }
-  .tl-list li { position: relative; padding-left: 20px; margin-bottom: 8px; line-height: 1.6; }
-  .tl-list li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 9px;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--primary);
-  }
-  .tl-item:nth-child(2) .tl-list li::before { background: var(--accent-blue); }
-  .tl-item:nth-child(3) .tl-list li::before { background: var(--secondary); }
+    .orb-4 {
+      top: 75%;
+      right: 5%;
+      width: 450px;
+      height: 450px;
+      background: var(--primary);
+    }
 
-  .tl-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 18px;
-  }
-  .tech-tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--surface-border);
-    padding: 3px 10px;
-    border-radius: 4px;
-    color: var(--text-muted);
-  }
+    /* ---------- Pipeline Navigation Header ---------- */
+    .pipeline-nav {
+      position: fixed;
+      top: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1100px;
+      z-index: 100;
+      background: rgba(8, 12, 20, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--surface-border);
+      border-radius: 100px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: var(--transition);
+    }
 
-  /* ---------- Projects ---------- */
-  .track-label {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin: 48px 0 20px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-weight: 600;
-  }
-  .track-label:first-child { margin-top: 0; }
-  .track-label::after { content: ""; flex: 1; height: 1px; background: var(--surface-border); }
-  .track-label.build { color: var(--primary); }
-  .track-label.analyze { color: var(--secondary); }
+    .pipeline-inner {
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-  .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-  @media (max-width: 800px) { .proj-grid { grid-template-columns: 1fr; } }
+    .pipeline-logo {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
 
-  .proj-card {
-    background: var(--surface-glass);
-    border: 1px solid var(--surface-border);
-    border-radius: 16px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: var(--transition);
-  }
-  .proj-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(16, 185, 129, 0.4);
-    background: var(--surface-hover);
-    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.05);
-  }
-  .proj-card.analytic:hover {
-    border-color: rgba(245, 158, 11, 0.4);
-    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.05);
-  }
-  
-  .proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .proj-title { font-size: 1.2rem; font-weight: 700; color: var(--text); }
-  
-  .proj-demo {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    color: var(--primary);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    background: rgba(16, 185, 129, 0.05);
-    border-radius: 100px;
-    padding: 5px 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: var(--transition-fast);
-  }
-  .proj-demo:hover {
-    border-color: var(--primary);
-    background: rgba(16, 185, 129, 0.15);
-    transform: translateY(-1px);
-  }
-  .analytic .proj-demo {
-    color: var(--secondary);
-    border-color: rgba(245, 158, 11, 0.3);
-    background: rgba(245, 158, 11, 0.05);
-  }
-  .analytic .proj-demo:hover {
-    border-color: var(--secondary);
-    background: rgba(245, 158, 11, 0.15);
-  }
-  
-  .proj-stack {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--primary);
-    margin-top: 6px;
-    font-weight: 500;
-  }
-  .analytic .proj-stack { color: var(--secondary); }
-  
-  .proj-desc { margin-top: 18px; color: var(--text-muted); font-size: 0.94rem; list-style-type: none; flex: 1; }
-  .proj-desc li { position: relative; padding-left: 18px; margin-bottom: 6px; }
-  .proj-desc li::before {
-    content: "•";
-    position: absolute;
-    left: 0;
-    color: var(--primary);
-  }
-  .analytic .proj-desc li::before { color: var(--secondary); }
+    .pipeline-logo span {
+      color: var(--primary);
+      text-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    }
 
-  /* ---------- Skills ---------- */
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-  .skill-group {
-    background: var(--surface-glass);
-    border: 1px solid var(--surface-border);
-    border-radius: 16px;
-    padding: 24px;
-    transition: var(--transition);
-  }
-  .skill-group:hover {
-    border-color: rgba(255, 255, 255, 0.15);
-    background: var(--surface-hover);
-    transform: translateY(-2px);
-  }
-  .skill-group h3 {
-    font-size: 0.85rem;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text);
-    margin-bottom: 18px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .skill-group h3::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--primary);
-  }
-  .skill-group:nth-child(3) h3::before, .skill-group:nth-child(4) h3::before { background: var(--accent-blue); }
-  .skill-group:nth-child(5) h3::before, .skill-group:nth-child(6) h3::before { background: var(--secondary); }
+    .pipeline-stages {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
 
-  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    font-size: 0.82rem;
-    padding: 6px 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--surface-border);
-    border-radius: 6px;
-    color: var(--text-muted);
-    transition: var(--transition-fast);
-  }
-  .chip:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.2);
-  }
+    .stage {
+      position: relative;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border-radius: 100px;
+      border: 1px solid transparent;
+    }
 
-  /* ---------- Education ---------- */
-  .edu-card {
-    background: var(--surface-glass);
-    border: 1px solid var(--surface-border);
-    border-radius: 16px;
-    padding: 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 24px;
-    transition: var(--transition);
-  }
-  .edu-card:hover {
-    border-color: rgba(255, 255, 255, 0.15);
-    background: var(--surface-hover);
-  }
-  .edu-left {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-  .edu-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--surface-border);
-    color: var(--secondary);
-  }
-  .edu-degree { font-size: 1.25rem; font-weight: 700; color: var(--text); }
-  .edu-school { color: var(--text-muted); margin-top: 4px; font-size: 0.95rem; }
-  .edu-year {
-    font-family: var(--font-mono);
-    color: var(--secondary);
-    font-size: 0.92rem;
-    font-weight: 500;
-    background: rgba(245, 158, 11, 0.06);
-    border: 1px solid rgba(245, 158, 11, 0.2);
-    padding: 6px 16px;
-    border-radius: 100px;
-  }
-  
-  @media (max-width: 600px) {
-    .edu-card { flex-direction: column; align-items: flex-start; }
-    .edu-left { align-items: flex-start; }
-  }
+    .stage.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(59, 130, 246, 0.15));
+      border-color: rgba(16, 185, 129, 0.3);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.15);
+    }
 
-  /* ---------- Contact ---------- */
-  .contact-section {
-    padding-bottom: 120px;
-  }
-  .contact-box {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.45) 0%, rgba(30, 41, 59, 0.2) 100%);
-    border: 1px solid var(--surface-border);
-    border-radius: 24px;
-    padding: 60px 40px;
-    text-align: center;
-    max-width: 900px;
-    margin: 0 auto;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
-    position: relative;
-    overflow: hidden;
-  }
-  .contact-box::after {
-    content: "";
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(to right, var(--primary), var(--accent-blue), var(--secondary));
-  }
-  .contact-box .sec-title {
-    margin-bottom: 16px;
-  }
-  .contact-sub {
-    color: var(--text-muted);
-    max-width: 520px;
-    margin: 0 auto 36px;
-    font-size: 1.05rem;
-    line-height: 1.6;
-  }
-  .contact-links {
-    display: flex;
-    gap: 14px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .contact-links .btn {
-    font-size: 0.85rem;
-    padding: 12px 22px;
-  }
-  .contact-links .btn-primary {
-    background: var(--primary);
-  }
-  .contact-links .btn-primary:hover {
-    background: #34d399;
-  }
+    .stage:hover:not(.active) {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
 
-  /* ---------- Footer ---------- */
-  footer {
-    border-top: 1px solid var(--surface-border);
-    padding: 32px 24px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.82rem;
-    font-family: var(--font-mono);
-    background: #02050e;
-  }
+    @media (max-width: 720px) {
+      .pipeline-nav {
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        border-radius: 0;
+        border-inline: none;
+        border-top: none;
+      }
 
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { transition: none !important; animation: none !important; }
-  }
-</style>
+      .pipeline-inner {
+        padding: 12px 20px;
+      }
+    }
+
+    section {
+      padding: 50px 24px 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 110px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      }
+
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 7vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      max-width: 950px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .accent {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent-blue) 50%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      line-height: 1.7;
+      margin-bottom: 36px;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--surface-border);
+      border-radius: 100px;
+      color: var(--text-muted);
+      transition: var(--transition-fast);
+    }
+
+    .tag:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 14px 28px;
+      border-radius: 8px;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #030712;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--surface-border);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--text-muted);
+      transform: translateY(-2px);
+    }
+
+    .btn svg {
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(4px);
+    }
+
+    .btn-ghost:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    /* ---------- Section Headers ---------- */
+    .sec-head {
+      margin-bottom: 48px;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+
+    .sec-title {
+      font-size: clamp(2rem, 5vw, 2.6rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-title .accent {
+      color: var(--secondary);
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      line-height: 1.7;
+    }
+
+    .about-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--surface-hover);
+    }
+
+    .stat-card:nth-child(1) {
+      border-top: 3px solid var(--primary);
+    }
+
+    .stat-card:nth-child(2) {
+      border-top: 3px solid var(--accent-blue);
+    }
+
+    .stat-card:nth-child(3) {
+      border-top: 3px solid var(--secondary);
+    }
+
+    .stat-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--surface-border);
+    }
+
+    .stat-card:nth-child(1) .stat-icon {
+      color: var(--primary);
+    }
+
+    .stat-card:nth-child(2) .stat-icon {
+      color: var(--accent-blue);
+    }
+
+    .stat-card:nth-child(3) .stat-icon {
+      color: var(--secondary);
+    }
+
+    .stat-info {
+      flex: 1;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-card:nth-child(1) .stat-num {
+      color: var(--primary);
+    }
+
+    .stat-card:nth-child(2) .stat-num {
+      color: var(--accent-blue);
+    }
+
+    .stat-card:nth-child(3) .stat-num {
+      color: var(--secondary);
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* ---------- Experience Timeline ---------- */
+    .timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary) 0%, var(--accent-blue) 50%, var(--secondary) 100%);
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 56px;
+    }
+
+    .tl-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 3px solid var(--accent-blue);
+      box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+      transition: var(--transition);
+    }
+
+    .tl-item:first-child::before {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+    }
+
+    .tl-item:last-child::before {
+      border-color: var(--secondary);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    }
+
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .tl-item:first-child .tl-date {
+      color: var(--primary);
+    }
+
+    .tl-item:nth-child(2) .tl-date {
+      color: var(--accent-blue);
+    }
+
+    .tl-role {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .tl-org {
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .tl-list {
+      margin-top: 14px;
+      padding-left: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      list-style-type: none;
+    }
+
+    .tl-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .tl-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .tl-item:nth-child(2) .tl-list li::before {
+      background: var(--accent-blue);
+    }
+
+    .tl-item:nth-child(3) .tl-list li::before {
+      background: var(--secondary);
+    }
+
+    .tl-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--surface-border);
+      padding: 3px 10px;
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    /* ---------- Projects ---------- */
+    .track-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 48px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-weight: 600;
+    }
+
+    .track-label:first-child {
+      margin-top: 0;
+    }
+
+    .track-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--surface-border);
+    }
+
+    .track-label.build {
+      color: var(--primary);
+    }
+
+    .track-label.analyze {
+      color: var(--secondary);
+    }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .proj-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .proj-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .proj-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16, 185, 129, 0.4);
+      background: var(--surface-hover);
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.05);
+    }
+
+    .proj-card.analytic:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.05);
+    }
+
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .proj-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .proj-demo {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.05);
+      border-radius: 100px;
+      padding: 5px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: var(--transition-fast);
+    }
+
+    .proj-demo:hover {
+      border-color: var(--primary);
+      background: rgba(16, 185, 129, 0.15);
+      transform: translateY(-1px);
+    }
+
+    .analytic .proj-demo {
+      color: var(--secondary);
+      border-color: rgba(245, 158, 11, 0.3);
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .analytic .proj-demo:hover {
+      border-color: var(--secondary);
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .proj-stack {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--primary);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .analytic .proj-stack {
+      color: var(--secondary);
+    }
+
+    .proj-desc {
+      margin-top: 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      list-style-type: none;
+      flex: 1;
+    }
+
+    .proj-desc li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    .proj-desc li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+    }
+
+    .analytic .proj-desc li::before {
+      color: var(--secondary);
+    }
+
+    /* ---------- Skills ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-group {
+      background: var(--surface-glass);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .skill-group:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .skill-group h3 {
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      margin-bottom: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-group h3::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .skill-group:nth-child(3) h3::before,
+    .skill-group:nth-child(4) h3::before {
+      background: var(--accent-blue);
+    }
+
+    .skill-group:nth-child(5) h3::before,
+    .skill-group:nth-child(6) h3::before {
+      background: var(--secondary);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--surface-border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      transition: var(--transition-fast);
+    }
+
+    .chip:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ---------- Education ---------- */
+    .edu-card {
+      background: var(--surface-glass);
+      border: 1px solid var(--surface-border);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      transition: var(--transition);
+    }
+
+    .edu-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: var(--surface-hover);
+    }
+
+    .edu-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .edu-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--surface-border);
+      color: var(--secondary);
+    }
+
+    .edu-degree {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .edu-school {
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      color: var(--secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+      background: rgba(245, 158, 11, 0.06);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+
+    @media (max-width: 600px) {
+      .edu-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .edu-left {
+        align-items: flex-start;
+      }
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-section {
+      padding-bottom: 120px;
+    }
+
+    .contact-box {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.45) 0%, rgba(30, 41, 59, 0.2) 100%);
+      border: 1px solid var(--surface-border);
+      border-radius: 24px;
+      padding: 60px 40px;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--primary), var(--accent-blue), var(--secondary));
+    }
+
+    .contact-box .sec-title {
+      margin-bottom: 16px;
+    }
+
+    .contact-sub {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 36px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-links .btn {
+      font-size: 0.85rem;
+      padding: 12px 22px;
+    }
+
+    .contact-links .btn-primary {
+      background: var(--primary);
+    }
+
+    .contact-links .btn-primary:hover {
+      background: #34d399;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--surface-border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      background: #02050e;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- Background Glows -->
-<div class="glow-container">
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
-  <div class="glow-orb orb-3"></div>
-  <div class="glow-orb orb-4"></div>
-</div>
-
-<!-- Floating Navigation Bar -->
-<nav class="pipeline-nav">
-  <div class="pipeline-inner">
-    <div class="pipeline-logo">rashi<span>.dev</span></div>
-    <div class="pipeline-stages">
-      <a class="stage" data-target="about" href="#about">Build</a>
-      <a class="stage" data-target="experience" href="#experience">Test</a>
-      <a class="stage" data-target="projects" href="#projects">Analyze</a>
-      <a class="stage" data-target="contact" href="#contact">Connect</a>
-    </div>
-  </div>
-</nav>
-
-<!-- Hero Section -->
-<section class="hero" id="home">
-  <div class="eyebrow"><span class="pulse-dot"></span> Bangalore, India</div>
-  <h1>I build the app, <span class="accent">break</span> it on purpose,<br>then explain what the data says.</h1>
-  <p class="hero-sub">Rashi Agrawal — Software Developer & QA Automation Engineer with a growing edge in Data Analytics & BI. I ship Flutter apps, automate the tests that catch what I missed, and turn the resulting data into dashboards people actually use.</p>
-  <div class="hero-tags">
-    <span class="tag">Flutter</span>
-    <span class="tag">Java · Selenium · Appium</span>
-    <span class="tag">Firebase · REST APIs</span>
-    <span class="tag">Power BI · Tableau · SQL</span>
-  </div>
-  <div class="hero-cta">
-    <a href="mailto:rashicareers20@gmail.com" class="btn btn-primary">
-      Get in touch
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-    </a>
-    <a href="https://drive.google.com/drive/folders/1FF3dQ7urGGLBDXp9ZrAO5yLNTlknCwXC?usp=sharing" class="btn btn-ghost" target="_blank" rel="noopener">
-      See the work
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-    </a>
-  </div>
-</section>
-
-<!-- About Section -->
-<section id="about">
-  <div class="sec-head">
-    <div class="sec-num">01 / Build</div>
-    <h2 class="sec-title">What I actually <span class="accent">do</span></h2>
-  </div>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I started as a <strong>Flutter developer</strong>, shipping product features and reusable UI components for real users. Along the way I picked up <strong>test automation</strong> — Selenium and Appium — because shipping fast only matters if it holds up. More recently I've been building <strong>BI dashboards</strong> in Power BI and Tableau, since the same instinct that makes me want to test an app also makes me want to understand the numbers behind it.</p>
-      <p>That's the throughline: <strong>build something, verify it works, then read what it's telling you.</strong> I'm comfortable moving between mobile app code, automation frameworks, and analytics tooling — and I like it that way.</p>
-    </div>
-    <div class="about-stats">
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-        </div>
-        <div class="stat-info">
-          <div class="stat-num">50+</div>
-          <div class="stat-label">Bugs & enhancements resolved across 2 production Flutter apps</div>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 11 11 13 15 9"></polyline></svg>
-        </div>
-        <div class="stat-info">
-          <div class="stat-num">15+</div>
-          <div class="stat-label">REST APIs integrated with structured error handling</div>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        </div>
-        <div class="stat-info">
-          <div class="stat-num">4</div>
-          <div class="stat-label">BI dashboards built across Power BI, Tableau & Excel</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Experience Section -->
-<section id="experience">
-  <div class="sec-head">
-    <div class="sec-num">02 / Test</div>
-    <h2 class="sec-title">Where I've <span class="accent">worked</span></h2>
-  </div>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-date">DEC 2025 — MAY 2026</div>
-      <div class="tl-role">Software Developer</div>
-      <div class="tl-org">Logische Innovative Pvt. Ltd. · Remote</div>
-      <ul class="tl-list">
-        <li>Contributed to 2 product-based Flutter apps (User App and Healthcare App), shipping features and resolving 50+ bugs and enhancement requests.</li>
-        <li>Integrated 15+ REST APIs using Dio with structured error handling and state management.</li>
-        <li>Built 20+ reusable UI components following Clean Architecture practices.</li>
-      </ul>
-      <div class="tl-tech">
-        <span class="tech-tag">Flutter</span>
-        <span class="tech-tag">Dio</span>
-        <span class="tech-tag">REST APIs</span>
-        <span class="tech-tag">Clean Architecture</span>
-        <span class="tech-tag">State Management</span>
-      </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">AUG 2025 — OCT 2025</div>
-      <div class="tl-role">Software Development Intern</div>
-      <div class="tl-org">Bharat TeleClinic · Mumbai</div>
-      <ul class="tl-list">
-        <li>Implemented Android Device Owner (Kiosk Mode) functionality for healthcare devices.</li>
-        <li>Converted Figma designs into reusable Flutter widgets.</li>
-        <li>Integrated APIs and Firebase services for healthcare workflows.</li>
-      </ul>
-      <div class="tl-tech">
-        <span class="tech-tag">Flutter</span>
-        <span class="tech-tag">Android SDK</span>
-        <span class="tech-tag">Kiosk Mode</span>
-        <span class="tech-tag">Firebase</span>
-        <span class="tech-tag">Figma-to-Code</span>
-      </div>
-    </div>
-    <div class="tl-item">
-      <div class="tl-date">MAY 2025 — JUL 2025</div>
-      <div class="tl-role">Flutter Developer Intern</div>
-      <div class="tl-org">EASTRI · Remote</div>
-      <ul class="tl-list">
-        <li>Built 15+ responsive Flutter screens and reusable widgets, improving UI consistency.</li>
-        <li>Integrated REST APIs and optimized async operations, cutting data loading time by 25%.</li>
-        <li>Found and fixed issues during testing, improving app stability by 20%.</li>
-      </ul>
-      <div class="tl-tech">
-        <span class="tech-tag">Flutter</span>
-        <span class="tech-tag">REST APIs</span>
-        <span class="tech-tag">Async Performance</span>
-        <span class="tech-tag">UI Testing</span>
-        <span class="tech-tag">Bug Resolving</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Projects Section -->
-<section id="projects">
-  <div class="sec-head">
-    <div class="sec-num">03 / Analyze</div>
-    <h2 class="sec-title">Selected <span class="accent">projects</span></h2>
+  <!-- Background Glows -->
+  <div class="glow-container">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="glow-orb orb-4"></div>
   </div>
 
-  <div class="track-label build">Build & automate</div>
-  <div class="proj-grid">
-    <div class="proj-card">
-      <div class="proj-head">
-        <div class="proj-title">FitFlow — Fitness & Wellness Platform</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_most-fitness-apps-track-workouts-but-the-activity-7437280140486725632-5s-n?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-fitflow" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
+  <!-- Floating Navigation Bar -->
+  <nav class="pipeline-nav">
+    <div class="pipeline-inner">
+      <div class="pipeline-logo">rashi<span>.dev</span></div>
+      <div class="pipeline-stages">
+        <a class="stage" data-target="about" href="#about">About</a>
+        <a class="stage" data-target="experience" href="#experience">Experience</a>
+        <a class="stage" data-target="projects" href="#projects">Projects</a>
+        <a class="stage" data-target="contact" href="#contact">Connect</a>
       </div>
-      <div class="proj-stack">Flutter · Firebase · Riverpod</div>
-      <ul class="proj-desc">
-        <li>Workout tracking, calorie monitoring, hydration tracking, and task management in one app.</li>
-        <li>Firebase Authentication, Realtime Database, and Cloud Messaging.</li>
-        <li>Riverpod state management with offline persistence via SharedPreferences.</li>
-      </ul>
     </div>
-    <div class="proj-card">
-      <div class="proj-head">
-        <div class="proj-title">AppiumTest — Calculator Automation</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_appium-automationtesting-java-activity-7482704228671451136-cZ_Q?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-appiumtest" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
-      </div>
-      <div class="proj-stack">Java · Appium · Selenium · TestNG</div>
-      <ul class="proj-desc">
-        <li>Mobile automation suite for the Android Calculator app.</li>
-        <li>Automated arithmetic operations using element locators and explicit waits.</li>
-        <li>Configured Appium on a real Android device, executed via TestNG.</li>
-      </ul>
-    </div>
-    <div class="proj-card">
-      <div class="proj-head">
-        <div class="proj-title">CalleyAutomation</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_softwaretesting-automationtesting-selenium-activity-7478397374231674881-kqmS?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-calley" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
-      </div>
-      <div class="proj-stack">Java · Selenium · TestNG · Maven</div>
-      <ul class="proj-desc">
-        <li>Selenium framework testing the Calley web application end-to-end.</li>
-        <li>Automated registration, login, and setup workflows.</li>
-        <li>Page Object Model with explicit waits for reliable, maintainable runs.</li>
-      </ul>
-    </div>
-    <div class="proj-card">
-      <div class="proj-head">
-        <div class="proj-title">Sprout Kids — AI-Powered Learning App</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_flutter-python-fastapi-activity-7471511433327976448-hXYW?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-sproutkids" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
-      </div>
-      <div class="proj-stack">Flutter · FastAPI · Groq · Render</div>
-      <ul class="proj-desc">
-        <li>AI-powered learning app for kids built with a Flutter frontend and FastAPI backend.</li>
-        <li>Used Groq for fast LLM inference, deployed on Render.</li>
-      </ul>
-    </div>
-    <div class="proj-card">
-      <div class="proj-head">
-        <div class="proj-title">Text Resume Generator — iOS App</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_flutter-iosapp-mobiledev-activity-7359026655463424000-_UHu?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-resumegen" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
-      </div>
-      <div class="proj-stack">Flutter · iOS</div>
-      <ul class="proj-desc">
-        <li>iOS app that generates plain-text resumes, built with Flutter.</li>
-      </ul>
-    </div>
-  </div>
+  </nav>
 
-  <div class="track-label analyze">Analyze & visualize</div>
-  <div class="proj-grid">
-    <div class="proj-card analytic">
-      <div class="proj-head">
-        <div class="proj-title">HR Analytics Dashboard</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_tableau-hranalytics-dataanalytics-activity-7442906087327997953-g3rK?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-hr" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
-      </div>
-      <div class="proj-stack">Tableau</div>
-      <ul class="proj-desc">
-        <li>Interactive dashboard for workforce analytics and employee insights.</li>
-        <li>Visualized attrition, demographics, and department-wise distribution.</li>
-      </ul>
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="eyebrow"><span class="pulse-dot"></span> Bangalore, India</div>
+    <h1>I build the app, <span class="accent">break</span> it on purpose,<br>then explain what the data says.</h1>
+    <p class="hero-sub">Rashi Agrawal — Software Developer & QA Automation Engineer with a growing edge in Data
+      Analytics & BI. I ship Flutter apps, automate the tests that catch what I missed, and turn the resulting data into
+      dashboards people actually use.</p>
+    <div class="hero-tags">
+      <span class="tag">Flutter</span>
+      <span class="tag">Java · Selenium · Appium</span>
+      <span class="tag">Firebase · REST APIs</span>
+      <span class="tag">Power BI · Tableau · SQL</span>
     </div>
-    <div class="proj-card analytic">
-      <div class="proj-head">
-        <div class="proj-title">E-Commerce Sales Analysis</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_powerbi-dataanalytics-datavisualization-activity-7436885416756224000-NY-Q?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-ecommerce" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
-      </div>
-      <div class="proj-stack">Power BI</div>
-      <ul class="proj-desc">
-        <li>Sales performance and revenue trend analysis with KPI cards and slicers.</li>
-        <li>Surfaced top-performing products and business opportunities.</li>
-      </ul>
-    </div>
-    <div class="proj-card analytic">
-      <div class="proj-head">
-        <div class="proj-title">Financial Orders Dashboard</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_powerbi-dataanalytics-dashboarddesign-activity-7439399515905904641-4z7_?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-financial" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
-      </div>
-      <div class="proj-stack">Power BI</div>
-      <ul class="proj-desc">
-        <li>Financial and order performance monitoring with Year/Quarter/Month views.</li>
-        <li>KPI-focused reports with interactive navigation.</li>
-      </ul>
-    </div>
-    <div class="proj-card analytic">
-      <div class="proj-head">
-        <div class="proj-title">Vrinda Store Sales Analysis</div>
-        <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_dataanalytics-excel-exceldashboard-activity-7440155847873380352-KIj8?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc" class="proj-demo" id="demo-vrinda" target="_blank" rel="noopener">
-          <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          Demo ↗
-        </a>
-      </div>
-      <div class="proj-stack">Excel</div>
-      <ul class="proj-desc">
-        <li>Retail sales analysis using Pivot Tables, Charts, and Slicers.</li>
-        <li>Identified customer segments, top states, and sales channels.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- Skills Section -->
-<section id="skills">
-  <div class="sec-head">
-    <div class="sec-num">04 / Stack</div>
-    <h2 class="sec-title">Tools & <span class="accent">technologies</span></h2>
-  </div>
-  <div class="skills-grid">
-    <div class="skill-group">
-      <h3>Languages</h3>
-      <div class="chip-row">
-        <span class="chip">Java</span><span class="chip">Dart</span><span class="chip">SQL</span><span class="chip">Kotlin</span><span class="chip">Python</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <h3>Mobile & Frameworks</h3>
-      <div class="chip-row">
-        <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Android SDK</span><span class="chip">Bloc</span><span class="chip">Riverpod</span><span class="chip">Provider</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <h3>Automation Testing</h3>
-      <div class="chip-row">
-        <span class="chip">Selenium WebDriver</span><span class="chip">Appium</span><span class="chip">TestNG</span><span class="chip">Maven</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <h3>Data & Analytics</h3>
-      <div class="chip-row">
-        <span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Excel</span><span class="chip">Data Cleaning</span><span class="chip">KPI Reporting</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <h3>Backend & Data</h3>
-      <div class="chip-row">
-        <span class="chip">REST APIs</span><span class="chip">Dio</span><span class="chip">JSON</span><span class="chip">MySQL</span><span class="chip">Firebase Realtime DB</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <h3>Tools & Practices</h3>
-      <div class="chip-row">
-        <span class="chip">Git & GitHub</span><span class="chip">Postman</span><span class="chip">Figma</span><span class="chip">OOP</span><span class="chip">SDLC / STLC</span><span class="chip">Clean Architecture</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Education Section -->
-<section id="education">
-  <div class="sec-head">
-    <div class="sec-num">05 / Foundation</div>
-    <h2 class="sec-title">Education</h2>
-  </div>
-  <div class="edu-card">
-    <div class="edu-left">
-      <div class="edu-icon">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
-      </div>
-      <div>
-        <div class="edu-degree">Bachelor of Technology, Information Technology</div>
-        <div class="edu-school">Manipal University Jaipur</div>
-      </div>
-    </div>
-    <div class="edu-year">2021 — 2025</div>
-  </div>
-</section>
-
-<!-- Contact Section -->
-<section id="contact" class="contact-section">
-  <div class="contact-box">
-    <div class="sec-num">06 / Connect</div>
-    <h2 class="sec-title">Let's <span class="accent">talk</span></h2>
-    <p class="contact-sub">Open to Software Development, QA Automation, and Data Analyst roles. Reach out — I reply quickly.</p>
-    <div class="contact-links">
+    <div class="hero-cta">
       <a href="mailto:rashicareers20@gmail.com" class="btn btn-primary">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        rashicareers20@gmail.com
+        Get in touch
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
       </a>
-      <a href="tel:+919452935405" class="btn btn-ghost">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-        +91 9452935405
-      </a>
-      <a href="https://www.linkedin.com/in/rashi-agrawal-a0a340236/" class="btn btn-ghost" target="_blank" rel="noopener">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        LinkedIn
-      </a>
-      <a href="https://github.com/rashiagr2003" class="btn btn-ghost" target="_blank" rel="noopener">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-        GitHub
-      </a>
-      <a href="https://www.youtube.com/@Amazingtechfact-e5q" class="btn btn-ghost" target="_blank" rel="noopener">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;"><path d="M23.498 6.163c-.272-1.022-1.078-1.826-2.099-2.099-1.854-.5-9.4-.5-9.4-.5s-7.546 0-9.4.5c-1.021.273-1.827 1.077-2.099 2.099-.5 1.854-.5 5.727-.5 5.727s0 3.873.5 5.727c.272 1.022 1.078 1.826 2.099 2.099 1.854.5 9.4.5 9.4.5s7.546 0 9.4-.5c1.022-.272 1.827-1.077 2.099-2.099.5-1.854.5-5.727.5-5.727s0-3.873-.5-5.727zm-14.998 9.337v-6.998l6.08 3.5-6.08 3.498z"/></svg>
-        YouTube
+      <a href="https://drive.google.com/drive/folders/1FF3dQ7urGGLBDXp9ZrAO5yLNTlknCwXC?usp=sharing"
+        class="btn btn-ghost" target="_blank" rel="noopener">
+        See the work
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
       </a>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  Built by Rashi Agrawal · Bangalore, India
-</footer>
+  <!-- About Section -->
+  <section id="about">
+    <div class="sec-head">
+      <div class="sec-num">01 / Build</div>
+      <h2 class="sec-title">What I actually <span class="accent">do</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I started as a <strong>Flutter developer</strong>, shipping product features and reusable UI components for
+          real users. Along the way I picked up <strong>test automation</strong> — Selenium and Appium — because
+          shipping fast only matters if it holds up. More recently I've been building <strong>BI dashboards</strong> in
+          Power BI and Tableau, since the same instinct that makes me want to test an app also makes me want to
+          understand the numbers behind it.</p>
+        <p>That's the throughline: <strong>build something, verify it works, then read what it's telling you.</strong>
+          I'm comfortable moving between mobile app code, automation frameworks, and analytics tooling — and I like it
+          that way.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Bugs & enhancements resolved across 2 production Flutter apps</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 11 11 13 15 9"></polyline>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">REST APIs integrated with structured error handling</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-num">4</div>
+            <div class="stat-label">BI dashboards built across Power BI, Tableau & Excel</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<script>
-  // Active pipeline stage on scroll
-  const stages = document.querySelectorAll('.stage');
-  const targets = ['about','experience','projects','contact'].map(id => document.getElementById(id));
+  <!-- Experience Section -->
+  <section id="experience">
+    <div class="sec-head">
+      <div class="sec-num">02 / Test</div>
+      <h2 class="sec-title">Where I've <span class="accent">worked</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">DEC 2025 — MAY 2026</div>
+        <div class="tl-role">Software Developer</div>
+        <div class="tl-org">Logische Innovative Pvt. Ltd. · Remote</div>
+        <ul class="tl-list">
+          <li>Contributed to 2 product-based Flutter apps (User App and Healthcare App), shipping features and resolving
+            50+ bugs and enhancement requests.</li>
+          <li>Integrated 15+ REST APIs using Dio with structured error handling and state management.</li>
+          <li>Built 20+ reusable UI components following Clean Architecture practices.</li>
+        </ul>
+        <div class="tl-tech">
+          <span class="tech-tag">Flutter</span>
+          <span class="tech-tag">Dio</span>
+          <span class="tech-tag">REST APIs</span>
+          <span class="tech-tag">Clean Architecture</span>
+          <span class="tech-tag">State Management</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">AUG 2025 — OCT 2025</div>
+        <div class="tl-role">Software Development Intern</div>
+        <div class="tl-org">Bharat TeleClinic · Mumbai</div>
+        <ul class="tl-list">
+          <li>Implemented Android Device Owner (Kiosk Mode) functionality for healthcare devices.</li>
+          <li>Converted Figma designs into reusable Flutter widgets.</li>
+          <li>Integrated APIs and Firebase services for healthcare workflows.</li>
+        </ul>
+        <div class="tl-tech">
+          <span class="tech-tag">Flutter</span>
+          <span class="tech-tag">Android SDK</span>
+          <span class="tech-tag">Kiosk Mode</span>
+          <span class="tech-tag">Firebase</span>
+          <span class="tech-tag">Figma-to-Code</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">MAY 2025 — JUL 2025</div>
+        <div class="tl-role">Flutter Developer Intern</div>
+        <div class="tl-org">EASTRI · Remote</div>
+        <ul class="tl-list">
+          <li>Built 15+ responsive Flutter screens and reusable widgets, improving UI consistency.</li>
+          <li>Integrated REST APIs and optimized async operations, cutting data loading time by 25%.</li>
+          <li>Found and fixed issues during testing, improving app stability by 20%.</li>
+        </ul>
+        <div class="tl-tech">
+          <span class="tech-tag">Flutter</span>
+          <span class="tech-tag">REST APIs</span>
+          <span class="tech-tag">Async Performance</span>
+          <span class="tech-tag">UI Testing</span>
+          <span class="tech-tag">Bug Resolving</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  function setActive(){
-    let current = targets[0];
-    const scrollPos = window.scrollY + window.innerHeight/3;
-    targets.forEach(t => { if(t && t.offsetTop <= scrollPos) current = t; });
-    stages.forEach(s => s.classList.toggle('active', s.dataset.target === current.id));
-  }
-  window.addEventListener('scroll', setActive);
-  setActive();
-</script>
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="sec-head">
+      <div class="sec-num">03 / Analyze</div>
+      <h2 class="sec-title">Selected <span class="accent">projects</span></h2>
+    </div>
+
+    <div class="track-label build">Build & automate</div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">FitFlow — Fitness & Wellness Platform</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_most-fitness-apps-track-workouts-but-the-activity-7437280140486725632-5s-n?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-fitflow" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Flutter · Firebase · Riverpod</div>
+        <ul class="proj-desc">
+          <li>Workout tracking, calorie monitoring, hydration tracking, and task management in one app.</li>
+          <li>Firebase Authentication, Realtime Database, and Cloud Messaging.</li>
+          <li>Riverpod state management with offline persistence via SharedPreferences.</li>
+        </ul>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">AppiumTest — Calculator Automation</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_appium-automationtesting-java-activity-7482704228671451136-cZ_Q?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-appiumtest" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Java · Appium · Selenium · TestNG</div>
+        <ul class="proj-desc">
+          <li>Mobile automation suite for the Android Calculator app.</li>
+          <li>Automated arithmetic operations using element locators and explicit waits.</li>
+          <li>Configured Appium on a real Android device, executed via TestNG.</li>
+        </ul>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">CalleyAutomation</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_softwaretesting-automationtesting-selenium-activity-7478397374231674881-kqmS?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-calley" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Java · Selenium · TestNG · Maven</div>
+        <ul class="proj-desc">
+          <li>Selenium framework testing the Calley web application end-to-end.</li>
+          <li>Automated registration, login, and setup workflows.</li>
+          <li>Page Object Model with explicit waits for reliable, maintainable runs.</li>
+        </ul>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">Sprout Kids — AI-Powered Learning App</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_flutter-python-fastapi-activity-7471511433327976448-hXYW?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-sproutkids" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Flutter · FastAPI · Groq · Render</div>
+        <ul class="proj-desc">
+          <li>AI-powered learning app for kids built with a Flutter frontend and FastAPI backend.</li>
+          <li>Used Groq for fast LLM inference, deployed on Render.</li>
+        </ul>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <div class="proj-title">Text Resume Generator — iOS App</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_flutter-iosapp-mobiledev-activity-7359026655463424000-_UHu?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-resumegen" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Flutter · iOS</div>
+        <ul class="proj-desc">
+          <li>iOS app that generates plain-text resumes, built with Flutter.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="track-label analyze">Analyze & visualize</div>
+    <div class="proj-grid">
+      <div class="proj-card analytic">
+        <div class="proj-head">
+          <div class="proj-title">HR Analytics Dashboard</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_tableau-hranalytics-dataanalytics-activity-7442906087327997953-g3rK?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-hr" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Tableau</div>
+        <ul class="proj-desc">
+          <li>Interactive dashboard for workforce analytics and employee insights.</li>
+          <li>Visualized attrition, demographics, and department-wise distribution.</li>
+        </ul>
+      </div>
+      <div class="proj-card analytic">
+        <div class="proj-head">
+          <div class="proj-title">E-Commerce Sales Analysis</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_powerbi-dataanalytics-datavisualization-activity-7436885416756224000-NY-Q?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-ecommerce" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Power BI</div>
+        <ul class="proj-desc">
+          <li>Sales performance and revenue trend analysis with KPI cards and slicers.</li>
+          <li>Surfaced top-performing products and business opportunities.</li>
+        </ul>
+      </div>
+      <div class="proj-card analytic">
+        <div class="proj-head">
+          <div class="proj-title">Financial Orders Dashboard</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_powerbi-dataanalytics-dashboarddesign-activity-7439399515905904641-4z7_?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-financial" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Power BI</div>
+        <ul class="proj-desc">
+          <li>Financial and order performance monitoring with Year/Quarter/Month views.</li>
+          <li>KPI-focused reports with interactive navigation.</li>
+        </ul>
+      </div>
+      <div class="proj-card analytic">
+        <div class="proj-head">
+          <div class="proj-title">Vrinda Store Sales Analysis</div>
+          <a href="https://www.linkedin.com/posts/rashi-agrawal-a0a340236_dataanalytics-excel-exceldashboard-activity-7440155847873380352-KIj8?utm_source=share&utm_medium=member_desktop&rcm=ACoAADrITaoB1BJDaNsAbOuuXERHQZ3GvFf8kDc"
+            class="proj-demo" id="demo-vrinda" target="_blank" rel="noopener">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+            </svg>
+            Demo ↗
+          </a>
+        </div>
+        <div class="proj-stack">Excel</div>
+        <ul class="proj-desc">
+          <li>Retail sales analysis using Pivot Tables, Charts, and Slicers.</li>
+          <li>Identified customer segments, top states, and sales channels.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="sec-head">
+      <div class="sec-num">04 / Stack</div>
+      <h2 class="sec-title">Tools & <span class="accent">technologies</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="chip-row">
+          <span class="chip">Java</span><span class="chip">Dart</span><span class="chip">SQL</span><span
+            class="chip">Kotlin</span><span class="chip">Python</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Mobile & Frameworks</h3>
+        <div class="chip-row">
+          <span class="chip">Flutter</span><span class="chip">Firebase</span><span class="chip">Android SDK</span><span
+            class="chip">Bloc</span><span class="chip">Riverpod</span><span class="chip">Provider</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Automation Testing</h3>
+        <div class="chip-row">
+          <span class="chip">Selenium WebDriver</span><span class="chip">Appium</span><span
+            class="chip">TestNG</span><span class="chip">Maven</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Data & Analytics</h3>
+        <div class="chip-row">
+          <span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Excel</span><span
+            class="chip">Data Cleaning</span><span class="chip">KPI Reporting</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Backend & Data</h3>
+        <div class="chip-row">
+          <span class="chip">REST APIs</span><span class="chip">Dio</span><span class="chip">JSON</span><span
+            class="chip">MySQL</span><span class="chip">Firebase Realtime DB</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools & Practices</h3>
+        <div class="chip-row">
+          <span class="chip">Git & GitHub</span><span class="chip">Postman</span><span class="chip">Figma</span><span
+            class="chip">OOP</span><span class="chip">SDLC / STLC</span><span class="chip">Clean Architecture</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education">
+    <div class="sec-head">
+      <div class="sec-num">05 / Foundation</div>
+      <h2 class="sec-title">Education</h2>
+    </div>
+    <div class="edu-card">
+      <div class="edu-left">
+        <div class="edu-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="edu-degree">Bachelor of Technology, Information Technology</div>
+          <div class="edu-school">Manipal University Jaipur</div>
+        </div>
+      </div>
+      <div class="edu-year">2021 — 2025</div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="contact-box">
+      <div class="sec-num">06 / Connect</div>
+      <h2 class="sec-title">Let's <span class="accent">talk</span></h2>
+      <p class="contact-sub">Open to Software Development, QA Automation, and Data Analyst roles. Reach out — I reply
+        quickly.</p>
+      <div class="contact-links">
+        <a href="mailto:rashicareers20@gmail.com" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          rashicareers20@gmail.com
+        </a>
+        <a href="tel:+919452935405" class="btn btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
+          </svg>
+          +91 9452935405
+        </a>
+        <a href="https://www.linkedin.com/in/rashi-agrawal-a0a340236/" class="btn btn-ghost" target="_blank"
+          rel="noopener">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;">
+            <path
+              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.779-1.75-1.75s.784-1.75 1.75-1.75 1.75.779 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+          </svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/rashiagr2003" class="btn btn-ghost" target="_blank" rel="noopener">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+          GitHub
+        </a>
+        <a href="https://www.youtube.com/@Amazingtechfact-e5q" class="btn btn-ghost" target="_blank" rel="noopener">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle;">
+            <path
+              d="M23.498 6.163c-.272-1.022-1.078-1.826-2.099-2.099-1.854-.5-9.4-.5-9.4-.5s-7.546 0-9.4.5c-1.021.273-1.827 1.077-2.099 2.099-.5 1.854-.5 5.727-.5 5.727s0 3.873.5 5.727c.272 1.022 1.078 1.826 2.099 2.099 1.854.5 9.4.5 9.4.5s7.546 0 9.4-.5c1.022-.272 1.827-1.077 2.099-2.099.5-1.854.5-5.727.5-5.727s0-3.873-.5-5.727zm-14.998 9.337v-6.998l6.08 3.5-6.08 3.498z" />
+          </svg>
+          YouTube
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <script>
+    // Active pipeline stage on scroll
+    const stages = document.querySelectorAll('.stage');
+    const targets = ['about', 'experience', 'projects', 'contact'].map(id => document.getElementById(id));
+
+    function setActive() {
+      let current = targets[0];
+      const scrollPos = window.scrollY + window.innerHeight / 3;
+      targets.forEach(t => { if (t && t.offsetTop <= scrollPos) current = t; });
+      stages.forEach(s => s.classList.toggle('active', s.dataset.target === current.id));
+    }
+    window.addEventListener('scroll', setActive);
+    setActive();
+  </script>
 
 </body>
+
 </html>
